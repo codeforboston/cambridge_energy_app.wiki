@@ -590,9 +590,35 @@ Setup Phusion Passenger using instructions at https://www.phusionpassenger.com/l
 
 Setup a user with the name rails for deployment.
 
-Setup nginx. The configuration file is a pain.
+Setup nginx. The configuration file sample is:
 
-Setup postgres with a "rails" user that has CREATEDB permissions.
+```
+server {
+
+        listen 443 ssl http2;
+        listen [::]:443 ssl http2;
+
+        server_name enersaveapp.org www.enersaveapp.org;
+        root /var/www/enersave/current/public;
+
+        passenger_enabled on;
+        rails_env production;
+
+        passenger_env_var CAMBRIDGE_ENERGY_APP_DATABASE_PASSWORD "";
+        passenger_env_var SECRET_KEY_BASE "";
+        passenger_env_var GOOGLE_CLIENT_ID "";
+        passenger_env_var GOOGLE_CLIENT_SECRET "";
+        passenger_env_var SENDGRID_PASSWORD "";
+        passenger_env_var SENDGRID_USERNAME "";
+
+        ssl_certificate /etc/letsencrypt/live/enersaveapp.org/fullchain.pem;
+        ssl_certificate_key /etc/letsencrypt/live/enersaveapp.org/privkey.pem;
+
+        include snippets/ssl-params.conf;
+}
+```
+
+Setup postgres with a "rails" user and a cambridge_energy_app user that have permissions for the database. The rails user needs access for rake tasks, and the cambridge_energy_app user needs permissions for the app as configured in database.yml right now, but could probably consolidate this into a single user (rails). 
 
 Setup rvm for rails user.
 
