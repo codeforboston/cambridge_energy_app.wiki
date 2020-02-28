@@ -34,17 +34,19 @@ Instead of following the instructions above I recommend following [Thoughtbot's 
 
 ## Step 3
 
-Test connecting to your database by typing `psql` in a console. Sometimes it fails due to an issue referenced [here](https://github.com/Homebrew/legacy-homebrew/issues/35240). The quick and easy fix is:
+Test connecting to your database by typing `psql` in a console. Sometimes it fails due to an issue referenced [here](https://github.com/Homebrew/legacy-homebrew/issues/35240). 
+
+If you are lucky you might just need to do:
+```
+brew postgresql-upgrade-database
+```
+
+Otherwise the quick and easy fix is:
 ```
 rm -rf /usr/local/var/postgres && \
 initdb /usr/local/var/postgres -E utf8 && \
 brew services restart postgresql && \
-createdb $username
-```
-
-However if you are lucky you might just need to do:
-```
-brew postgresql-upgrade-database
+createdb $(whoami)
 ```
 
 You may want to read [this comment](https://github.com/Homebrew/legacy-homebrew/issues/35240#issuecomment-76118931) for more detail or if you had a previous Postgres version installed.
